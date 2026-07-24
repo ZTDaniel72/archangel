@@ -6,18 +6,36 @@ The roadmap includes an FPV camera and more sensors with larger range, so that o
 I am building this because I love aviation and aeronautical engineering and I aspire to be one someday.
 My goal is to get into TU Delft, in the Netherlands.
 
+## Demo
+
+You can view my current demo video of Archangel here: https://cdn.hackclub.com/019f95ba-6a67-7db4-b9ad-c386e46a12a5/arc_prev.mp4
+
 ## Features
 
-My current plan is:
+The original plan was:
 Milestone 1: manual RC flight, custom firmware pass-through, failsafe, dual rates
 Milestone 2: auto-level stabilization (MPU6500 + PID), SD flight logging
 Milestone 3: altitude hold (BMP280), FPV camera
 Wel shall see how far in we get, I think we can achieve all, but if not, milestone 2 will for sure be completed.
 
+What I have achieved so far:
+Milestone 1: Done in theory. The whole aircraft's firmware is now completely maual-flight ready, I built the custom firmware, with the failsafe.
+Milestone 2: Fully done. The plane can now stabilize on its own. It is now permanently written in that when someone lets go of the sticks, it levels out. SD flight logging has also been achieved,
+both on the computer and the airplane's side. With this, we can analyze crash data (hopefully we dont have to) and improve our systems.
+Milestone 3: Barometric altitude sensing and logging has been achieved, with the current plane being able to sense and act upon barometric changes, with the most vertical oscillation being +-10 centimetres. Improving that can only be done with the barometer switched out, because its noise ceiling is around +-10cm.
+
+Other additions, which I made along the way:
+1. LoRa long-range telemetry. With this, and an SF9-SF12, ranges can now reach up to 10km, with minimal signal loss. Without SF9-SF12, it drops to roughly 5km. I will test it later though.
+2. A ground bridge receiver for the LoRa, so we can get all of the live data instantly on the comuputer, therefore allowing us to view the plane's features, and status in real time,
+while it is still in the air.
+3. WiFi live telemetry. I used the integrated WiFi feature of the ESP32s, and with this, we can join the ESP's WiFi network, and view the live, real time telemetry data on our mobile devices as well!
+4. Python ground station dashboard. I also added a pretty UI for all of this data, so we can view what the plane is doing in real time and we can actually understand it loll.
+5. An RGB status LED. It shows the status of our board, without having to connect it to the computer.
+
 ## Design
 
 - Wingspan: ~110 cm, chord 17 cm (airfoil is a variation of this: http://airfoiltools.com/airfoil/details?airfoil=naca2412-il)
-- Wing printed in 5 modules on a Bambu Lab P1S (25.6 cm bed), joined on a 10 mm carbon spar
+- Wing printed in 11 modules on a Bambu Lab P1S (25.6 cm bed), joined on a 12 mm carbon spar
 - Ailerons: Incorporated into the wing structure
 - Motor: Surpass Hobby C2836 1120KV, 3S, 9x6 prop
 - CAD source: `cad/` (committed work-in-progress each session)
@@ -37,6 +55,9 @@ Current state as of 07.24:
 
 Custom flight controller on ESP32 (Arduino framework). Source in repo root.
 Requires the ESP32Servo library.
+SD card reader
+LoRa long range telemetry chip + antenna (need LoRa installed).
+The SD + LoRa + WiFi + ground station are all in communication with each other.
 
 ## Steps to Reproduce
 
@@ -60,8 +81,8 @@ Run the receiver into the ESP32's input pins, the output pins out to the four se
 
 
 Flash the firmware last. Open the sketch in the Arduino IDE, install ESP32Servo, pick your board, and set every pin in config.h to match how you actually wired it.
-Fill in the V-tail mixer where the loop leaves a TODO: each ruddervator is elevator plus-or-minus rudder, and you verify the signs on the bench both surfaces up should mean nose-up, a rudder input should send them opposite ways.
-Then bench-test with the propeller removed, always: confirm the sticks move the right surfaces the right way, kill the transmitter to proe the failsafe cuts throttle and centres everything, check dual rates on the AUX switch, and confirm the motor spins the correct direction, swapping any two motor wires if it doesn't.
+V-Tail mixer: each ruddervator is elevator plus-or-minus rudder, verify the signs on the bench both surfaces up means nose-up, a rudder input sends them opposite ways.
+Then bench-test with the propeller removed, always: confirm the sticks move the right surfaces the right way, kill the transmitter to proe the failsafe cuts throttle and centres everything, and confirm the motor spins the correct direction, swapping any two motor wires if it doesn't.
 Finish with balance and the maiden flight. Slide the battery until the CG sits about 30% of the chord back from the leading edge, erring nose-heavy.
 set aileron and ruddervator throws to ±15–20°, weigh the aircraft aiming under about 900g, then hand-launch it level and firm at roughly two-thirds throttle in calm air over an open field, well 
 clear of people and within local rules. Trim for hands-off level flight on the gentle rate before you go exploring the sport rate.

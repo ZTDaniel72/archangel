@@ -80,20 +80,23 @@ void loop() {
     lastSd = millis();
     sdLog(imuRoll(), imuPitch(), imuAlt(), thr, rxHealthy());
   }
+  static char tel[96];
+  static uint32_t lastPrint = 0;
+  if (millis() - lastPrint > 100){
+    lastPrint = millis();
+    snprintf(tel, sizeof(tel),
+      "ABN,%u,%u,%u,%u,%u,%u,%u,%u,%u,%d,%.1f,%.1f,%.1f",
+      roll, pitch, thr, rudd, aux, ailL, ailR, ruddL, ruddR, (int)rxHealthy(), imuRoll(), imuPitch(), imuAlt());
+    Serial.println(tel);
+  }
   static uint32_t lastLora = 0;
   if (millis() - lastLora >= 250) {
     lastLora = millis();
-    loraSend(imuRoll(), imuPitch(), imuAlt(), thr, rxHealthy());
+    loraSend(tel);
   }
   webuiSet(imuRoll(), imuPitch(), imuAlt(), thr, rxHealthy());
   if (!rxHealthy()) ledSet(0,1,0);
   else ledSet(1,0,0);
 
-  static uint32_t lastPrint = 0;
-  if (millis() - lastPrint > 100) {
-    lastPrint = millis();
-    Serial.printf("ABN,%u,%u,%u,%u,%u,%u,%u,%u,%u,%d,%.1f,%.1f, %.1f\n",
-            roll, pitch, thr, rudd, aux,
-            ailL, ailR, ruddL, ruddR, (int)rxHealthy(), imuRoll(), imuPitch(), imuAlt());
-  }
+  
 }

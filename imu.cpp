@@ -84,7 +84,7 @@ void imuUpdate() {
   uint32_t now = micros();
   float dt = (now - lastUs) / 1000000.0f;
   lastUs = now;
-  if (dt <= 0 || dt > 0.2f) dt = 0.01f;
+  if (dt <= 0 || dt > 0.08f) dt = 0.01f;
 
   float fx = ax / 16384.0f, fy = ay / 16384.0f, fz = az / 16384.0f;
   float accRoll  = atan2(fy, fz) * 180.0f / PI;

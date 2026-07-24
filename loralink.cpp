@@ -21,13 +21,9 @@ bool loraInit() {
   return true;
 }
 
-void loraSend(float roll, float pitch, float alt, int thr, bool healthy) {
+void loraSend(const char* line) {
   if (!ready) return;
-  if (LoRa.beginPacket() == 0) return;   
-  LoRa.print(roll, 1);   LoRa.print(',');
-  LoRa.print(pitch, 1);  LoRa.print(',');
-  LoRa.print(alt, 1);    LoRa.print(',');
-  LoRa.print(thr);       LoRa.print(',');
-  LoRa.print(healthy ? 1 : 0);
-  LoRa.endPacket(true);                   
+  if (LoRa.beginPacket() == 0) return;
+  LoRa.print(line);
+  LoRa.endPacket(true);
 }

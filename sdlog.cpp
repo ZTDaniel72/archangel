@@ -32,7 +32,7 @@ bool sdInit() {
 void sdLog(float roll, float pitch, float alt, float thr, bool healthy) {
   if (!ready) return;
   logFile.printf("%lu,%.1f,%.1f,%.1f,%d,%d\n",
-              millis(), roll, pitch, alt, thr, healthy ? 1 : 0);
+              millis(), roll, pitch, alt, (int)thr, healthy ? 1 : 0);
   static uint32_t lastFlush = 0;
   if (millis() - lastFlush > 1000) {
     lastFlush = millis();
