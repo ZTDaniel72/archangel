@@ -51,6 +51,8 @@ Current state as of 07.24:
 
 ![LoRa](docs/loramodule.jpg)
 
+![LoRa](docs/cables.jpeg)
+
 ## Firmware
 
 Custom flight controller on ESP32 (Arduino framework). Source in repo root.
