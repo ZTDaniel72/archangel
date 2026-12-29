@@ -8,7 +8,8 @@ static const uint8_t rxPins[RX_CHANNEL_COUNT] = {
     PIN_RX_ROLL, PIN_RX_PITCH, PIN_RX_THROTTLE, PIN_RX_AUX, PIN_RX_RUDD
 };
 
-static uint16_t lastGood[RX_CHANNEL_COUNT] = {0, 0, 0, 0};
+// Used until a channel's first good pulse. Throttle starts at zero, never at the middle: that would be half power.
+static uint16_t lastGood[RX_CHANNEL_COUNT] = {PULSE_MID, PULSE_MID, PULSE_MIN, PULSE_MID, PULSE_MID};
 static uint32_t lastPulseMs = 0;
 static uint32_t lastRawW = 0;   // last width measured, unfiltered (debug)
 

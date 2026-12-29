@@ -1,6 +1,11 @@
 #include "webui.h"
 #include <WiFi.h>
 #include <WebServer.h>
+#if __has_include("secrets.h")
+#include "secrets.h"
+#else
+#error "Copy secrets.example.h to secrets.h and put your own Wi-Fi password in it"
+#endif
 
 static WebServer server(80);
 static volatile float sRoll = 0, sPitch = 0, sAlt = 0;
@@ -62,7 +67,7 @@ static void handleT() {
 
 void webuiInit() {
   WiFi.mode(WIFI_AP);
-  WiFi.softAP("ARCHANGEL", "archangel123");
+  WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);
   server.on("/", handleRoot);
   server.on("/t", handleT);
   server.begin();

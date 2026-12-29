@@ -28,7 +28,7 @@
 #define STAB_GAIN 2.0f
 #define PID_KP 4.0f
 #define PID_KI 0.5f
-#define PID_KD 2.0f
+#define PID_KD 1.0f
 #define PID_ILIMIT 200.0f
 #define PID_MAXANGLE 45.0f
 

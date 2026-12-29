@@ -23,7 +23,7 @@ Another recording: https://lapse.hackclub.com/timelapse/CiaGbsH7okC-
 
 This day was one of my largest so far, I sat down for a good while, just contemplating the best design choices.
 I started off with some minor improvements to yesterday's wing shape and design, which also led me down a rabbit hole of efficient airfoils.
-The wingtip was also designed this day, with a lot of hard streches, but I managed to figure out the design.
+The wingtip was also designed this day, with a lot of hard stretches, but I managed to figure out the design.
 Some of the challenges included: the size and weight design of the tip, whilst also minimizing drag, but also making it look cool.
 Then came the "final boss" of this CAD session: the fuselage.
 I used a clever, tube-like design for the fuselage, so that it looks realistic.
@@ -32,7 +32,7 @@ I also made a rough design of the V-tail mount for the combined elevator and rud
 ## 2026-07-16: Telemetry, ground station and battery
 
 Today I quickly put together a simulated version of a ground station and what that would look.
-I also decided on the LoRa, for long rage telemetry, which helps extend my range up kilometers even.
+I also decided on the LoRa, for long range telemetry, which helps extend my range up kilometers even.
 I thought through battery options and ended up on a Li-ion battery. The exact model is yet to be chosen.
 Got LW-ASA instead of LW-PLA (they delivered the wrong one) but eventually I figured that this is in my favor, since ASA is more resistant to the sun and UV compared to PLA.
 Today, i will start on the tail mixer, which is a complex code, especially because i would have to balance the operation on two wings instead of three.

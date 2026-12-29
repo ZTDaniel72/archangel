@@ -1,107 +1,71 @@
 # Archangel
 
-Archangel is an RC aircraft, that is designed to be efficient, and innovative.
-It includes a 3D-printed airframe, a CUSTOM MADE ESP32 flight controller, and many more electric parts, discussed below.
-The roadmap includes an FPV camera and more sensors with larger range, so that one day, this could stay in the air for 24 hours. But we are quite far from that right now lol.
-I am building this because I love aviation and aeronautical engineering and I aspire to be one someday.
-My goal is to get into TU Delft, in the Netherlands.
+A 3D-printed V-tail aircraft with a flight controller I designed, soldered and programmed myself.
 
-## Demo
+![Archangel in CAD](docs/fuselage0724.png)
 
-You can view my current demo video of Archangel here: https://cdn.hackclub.com/019f95ba-6a67-7db4-b9ad-c386e46a12a5/arc_prev.mp4
+I'm building it because I love aviation and want to become an aeronautical engineer. It also took me to Hack Club's Horizons Arcana hackathon in Singapore. The long-term dream is an aircraft that stays in the air for 24 hours. I'm quite far from that right now.
 
-## Features
+**Status:** assembled, and the electronics work on the bench. It hasn't flown yet.
 
-The original plan was:
-Milestone 1: manual RC flight, custom firmware pass-through, failsafe, dual rates
-Milestone 2: auto-level stabilization (MPU6500 + PID), SD flight logging
-Milestone 3: altitude hold (BMP280), FPV camera
-Wel shall see how far in we get, I think we can achieve all, but if not, milestone 2 will for sure be completed.
+[Watch the demo](https://cdn.hackclub.com/019f95ba-6a67-7db4-b9ad-c386e46a12a5/arc_prev.mp4) · [Read the build journal](JOURNAL.md) · [Wiring guide](docs/WIRING.md) · [Parts and prices](BOM.csv)
 
-What I have achieved so far:
-Milestone 1: Done in theory. The whole aircraft's firmware is now completely maual-flight ready, I built the custom firmware, with the failsafe.
-Milestone 2: Fully done. The plane can now stabilize on its own. It is now permanently written in that when someone lets go of the sticks, it levels out. SD flight logging has also been achieved,
-both on the computer and the airplane's side. With this, we can analyze crash data (hopefully we dont have to) and improve our systems.
-Milestone 3: Barometric altitude sensing and logging has been achieved, with the current plane being able to sense and act upon barometric changes, with the most vertical oscillation being +-10 centimetres. Improving that can only be done with the barometer switched out, because its noise ceiling is around +-10cm.
+## What it does
+| | |
+|---|---|
+| **Levels itself** | Let go of the sticks and it comes back to level (MPU6500 sensor and a PID loop) |
+| **Failsafe** | If the radio signal is lost, the motor stops and the control surfaces centre |
+| **Black box** | Roll, pitch, height, throttle and signal, saved to an SD card ten times a second |
+| **Long-range telemetry** | A LoRa radio sends live data to a second ESP32 on the ground. It should reach several kilometres; I haven't measured it yet |
+| **Phone view** | Join the plane's own Wi-Fi and see its attitude live |
+| **Height** | Measured with a BMP280, accurate to about 10 cm on the bench |
 
-Other additions, which I made along the way:
-1. LoRa long-range telemetry. With this, and an SF9-SF12, ranges can now reach up to 10km, with minimal signal loss. Without SF9-SF12, it drops to roughly 5km. I will test it later though.
-2. A ground bridge receiver for the LoRa, so we can get all of the live data instantly on the comuputer, therefore allowing us to view the plane's features, and status in real time,
-while it is still in the air.
-3. WiFi live telemetry. I used the integrated WiFi feature of the ESP32s, and with this, we can join the ESP's WiFi network, and view the live, real time telemetry data on our mobile devices as well!
-4. Python ground station dashboard. I also added a pretty UI for all of this data, so we can view what the plane is doing in real time and we can actually understand it loll.
-5. An RGB status LED. It shows the status of our board, without having to connect it to the computer.
+Next: holding its height by itself, and an FPV camera.
 
-## Design
+## The aircraft
+- Wingspan about 110 cm, chord 17 cm, airfoil based on the [NACA 2412](http://airfoiltools.com/airfoil/details?airfoil=naca2412-il)
+- Wing in 11 printed pieces on a carbon spar, made on a Bambu Lab P1S
+- The servos are hidden inside the wing, so nothing sticks out into the air
+- V-tail: two surfaces do the work of both elevator and rudder, and the firmware mixes them
+- Motor: Surpass Hobby C2836 1120KV, 3S battery, 9x6 propeller
 
-- Wingspan: ~110 cm, chord 17 cm (airfoil is a variation of this: http://airfoiltools.com/airfoil/details?airfoil=naca2412-il)
-- Wing printed in 11 modules on a Bambu Lab P1S (25.6 cm bed), joined on a 12 mm carbon spar
-- Ailerons: Incorporated into the wing structure
-- Motor: Surpass Hobby C2836 1120KV, 3S, 9x6 prop
-- CAD source: `cad/` (committed work-in-progress each session)
+| V-tail | Wing tip |
+|---|---|
+| ![V-tail mount](docs/vtail0724.png) | ![Wing tip](docs/wtip0724.png) |
 
-## Pictures
-Current state as of 07.24:
+## What's where
+| Folder | What's in it |
+|---|---|
+| [`firmware/archangel`](firmware/archangel) | The flight controller (ESP32, Arduino) |
+| [`firmware/ground_bridge`](firmware/ground_bridge) | The receiver on the ground (a second ESP32) |
+| [`ground_station`](ground_station) | The dashboard on the computer (Python) |
+| [`cad`](cad) | Every part as a STEP file |
 
-![Fuselage](docs/fuselage0724.png)
+## Load the firmware
+1. In the Arduino IDE, install the libraries **ESP32Servo**, **LoRa** (Sandeep Mistry) and **Adafruit BMP280**.
+2. In `firmware/archangel`, copy `secrets.example.h` to `secrets.h` and choose your own Wi-Fi password.
+3. Check that every pin in `config.h` matches your wiring.
+4. Open `archangel.ino`, pick your board and upload.
 
-![V-tail mount](docs/vtail0724.png)
+For the dashboard: `pip install pyserial`, then `python ground_station/bench_ui.py`.
 
-![Wing preview](docs/wtip0724.png)
+## Build it
+**Print.** Most of the airframe is light foaming filament (LW-ASA). The aileron section is PETG and the motor mount ASA or PA6-CF, because those parts have to be stiff. Fuselage walls are 1 to 1.2 mm, and 3 mm at the joints, the nose ring and the wing saddle. The tail panels are NACA 0009, one wall thick, solid only at the root. The motor mount tilts the motor 2° down and 2° right.
 
-![LoRa](docs/loramodule.jpg)
+**Assemble** from the spar outward. Slide the wing pieces onto the spar and epoxy them. Join the fuselage at its sleeves with acetone, bolt the motor on, and glue in the tail panels at 105 to 110° to each other. Check by eye that both sit at the same angle.
 
-![LoRa](docs/cables.jpeg)
+**Electronics.** On one perfboard: the ESP32, the MPU6500 and BMP280 on I2C, the SD card module, a 10k/2.2k divider that measures the battery, and the RGB status light behind 220 Ω resistors. Two servos go in the outer wing and two in the tail. The battery sits on a tray that slides, which is how you set the balance.
 
-## Firmware
+**Before the first flight.** Take the propeller off and test everything: do the right surfaces move the right way, does switching the transmitter off stop the motor, does the motor turn the right way? Then balance it about 30% of the chord behind the leading edge, a little nose-heavy rather than tail-heavy.
 
-Custom flight controller on ESP32 (Arduino framework). Source in repo root.
-Requires the ESP32Servo library.
-SD card reader
-LoRa long range telemetry chip + antenna (need LoRa installed).
-The SD + LoRa + WiFi + ground station are all in communication with each other.
-
-## Steps to Reproduce
-
-Start with printing the airframe. It it important that you use a LW material, like LW-ASA, which I am using for most of this print. The parts that arent LW-ASA are because that it simply doesnt have the precise properties
-as other materials, such as PETG. i am printing the aileron wing structure in PETG for example. The entire wing consists of 11 pieces total. This is all for structural integrity.
-The fuselage prints as circular segments split to fit the bed, each ending in a sleeve that slides into the next; walls run 1–1.2mm through the skin and thicken to 3mm at the joints,
-the nose ring, and the wing saddle, which print in other materials for stiffness.
-The two V-tail panels are NACA 0009, single-wall, solid only at the root tongue, and the motor firewall prints in ASA or PA6-CF at high density with the C2836 bolt circle and a built-in 2° down / 2° right thrust offset.
-For early flights, treat the winglets as optional swap-ons.
-
-
-Assemble from the spar outward. Thread the carbon spar setup through all wing modules, epoxy them to each other and to the spar.
-Glue the fuselage segments at their sleeves and use acetone to bond them together chemically
-Print the firewall with the nose, but with two separate materials, and bolt the motor down over washers.
-Plug each V-tail panel into its angled root slot at a 105–110° included angle, epoxy them, and check by eye that both sit at identical incidence and dead parallel to the fuselage centreline.
-
-
-Build the electronics as one stack. On perfboard, solder the ESP32 together with the MPU6500+BMP280 on I2C, the microSD module, a 10k/2.2k divider off the battery for voltage sensing, and the RGB status LED behind 220Ω resistors.
-Fit four servos: two ailerons in the outer wing segments, two ruddervators at the tail,each driving its surface through an arm, short pushrod and control horn, hinged with a little hole in the part that the horn pushes and then put a little rod of metal in the hole and tie it to the servo horn; no printed gears anywhere.
-Run the receiver into the ESP32's input pins, the output pins out to the four servos and the ESC, and the ESC to the motor and battery through an XT60. Mount the battery on a tray that slides fore and aft, since that slide is how you'll trim the balance.
-
-
-Flash the firmware last. Open the sketch in the Arduino IDE, install ESP32Servo, pick your board, and set every pin in config.h to match how you actually wired it.
-V-Tail mixer: each ruddervator is elevator plus-or-minus rudder, verify the signs on the bench both surfaces up means nose-up, a rudder input sends them opposite ways.
-Then bench-test with the propeller removed, always: confirm the sticks move the right surfaces the right way, kill the transmitter to proe the failsafe cuts throttle and centres everything, and confirm the motor spins the correct direction, swapping any two motor wires if it doesn't.
-Finish with balance and the maiden flight. Slide the battery until the CG sits about 30% of the chord back from the leading edge, erring nose-heavy.
-set aileron and ruddervator throws to ±15–20°, weigh the aircraft aiming under about 900g, then hand-launch it level and firm at roughly two-thirds throttle in calm air over an open field, well 
-clear of people and within local rules. Trim for hands-off level flight on the gentle rate before you go exploring the sport rate.
-
-## Safety notes
-
-<!-- Required by shipping guide. Keep and expand these: -->
-- LiPo batteries: charge only on a balance charger, never unattended, store at storage voltage
-- Printing: LW-PLA and PLA soften around 55–60°C, so never leave the airframe in a hot car; structural parts near the motor are printed in ASA or PA6-CF for exactly this reason.
-- Arming: always connect the flight battery last, with the throttle already at zero and the transmitter on first; disconnect the battery before doing anything near the prop.
-- ALL bench tests are done with the propeller removed
-- Electrical: the ESC's BEC powers the electronics, so don't back-feed a second power source; insulate solder joints with heat-shrink, and check for shorts before the first power-up.
-- Failsafe check: Do a test to see if the failsafe actually triggers when going out of range
-- Failsafe: on signal loss the firmware cuts throttle and centers surfaces
-- Fly only in open areas away from people, per local (Hungarian/EU) drone regulations
+## Safety
+- **Every bench test is done without the propeller.**
+- Transmitter on first, throttle at zero, flight battery last. Unplug the battery before touching anything near the propeller.
+- Test the failsafe before every flying day.
+- Charge LiPo batteries on a balance charger, never alone, and store them at storage voltage.
+- The speed controller powers the electronics, so never connect a second supply. Insulate the solder joints and check for shorts before the first power-up.
+- Don't leave the airframe in a hot car: light PLA goes soft at about 55 °C.
+- Fly only in open areas away from people, and follow the Hungarian and EU drone rules.
 
 ## Credits
-
-- Airfoil profile imported from airfoiltools.com (http://airfoiltools.com/airfoil/details?airfoil=naca2412-il)
-- Everything else (airframe CAD, firmware, electronics integration): me
+The airfoil comes from [airfoiltools.com](http://airfoiltools.com/airfoil/details?airfoil=naca2412-il). The CAD, the firmware and the electronics are mine.

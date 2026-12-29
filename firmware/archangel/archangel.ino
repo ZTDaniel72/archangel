@@ -69,6 +69,13 @@ void loop() {
     ruddR = (uint16_t)((int)pitch - ruddDefl);
     ailL = roll;
     ailR = (uint16_t)(2 * PULSE_MID - roll);
+    static uint16_t pAilL=PULSE_MID, pAilR=PULSE_MID, pRuddL=PULSE_MID, pRuddR=PULSE_MID;
+    const int SLEW = 25; 
+    ailL  = pAilL  + constrain((int)ailL  - pAilL,  -SLEW, SLEW);
+    ailR  = pAilR  + constrain((int)ailR  - pAilR,  -SLEW, SLEW);
+    ruddL = pRuddL + constrain((int)ruddL - pRuddL, -SLEW, SLEW);
+    ruddR = pRuddR + constrain((int)ruddR - pRuddR, -SLEW, SLEW);
+    pAilL=ailL; pAilR=ailR; pRuddL=ruddL; pRuddR=ruddR;
     outputsWrite(ailL, ailR, ruddL, ruddR, thr);
   } else {
     ailL = ailR = ruddL = ruddR = FAILSAFE_SURFACE;

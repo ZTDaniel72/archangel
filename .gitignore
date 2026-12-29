@@ -8,3 +8,6 @@ Thumbs.db
 
 # Fusion / CAD backups
 *.f3d.bak
+
+# Your own Wi-Fi password
+secrets.h
