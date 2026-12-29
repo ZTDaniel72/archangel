@@ -4,9 +4,9 @@ A 3D-printed V-tail aircraft with a flight controller I designed, soldered and p
 
 ![Archangel in CAD](docs/fuselage0724.png)
 
-I'm building it because I love aviation and want to become an aeronautical engineer. It also took me to Hack Club's Horizons Arcana hackathon in Singapore. The long-term dream is an aircraft that stays in the air for 24 hours. I'm quite far from that right now.
+I built it because I love aviation and want to become an aeronautical engineer. It also took me to Hack Club's Horizons Arcana hackathon in Singapore. The long-term dream is an aircraft that stays in the air for 24 hours. I'm quite far from that right now.
 
-**Status:** assembled, and the electronics work on the bench. It hasn't flown yet.
+**Status:** finished and assembled, and the electronics work on the bench. It hasn't flown yet.
 
 [Watch the demo](https://cdn.hackclub.com/019f95ba-6a67-7db4-b9ad-c386e46a12a5/arc_prev.mp4) · [Read the build journal](JOURNAL.md) · [Wiring guide](docs/WIRING.md) · [Parts and prices](BOM.csv)
 
@@ -20,7 +20,7 @@ I'm building it because I love aviation and want to become an aeronautical engin
 | **Phone view** | Join the plane's own Wi-Fi and see its attitude live |
 | **Height** | Measured with a BMP280, accurate to about 10 cm on the bench |
 
-Next: holding its height by itself, and an FPV camera.
+Ideas for later: holding its height by itself, and an FPV camera.
 
 ## The aircraft
 - Wingspan about 110 cm, chord 17 cm, airfoil based on the [NACA 2412](http://airfoiltools.com/airfoil/details?airfoil=naca2412-il)
@@ -46,6 +46,8 @@ Next: holding its height by itself, and an FPV camera.
 2. In `firmware/archangel`, copy `secrets.example.h` to `secrets.h` and choose your own Wi-Fi password.
 3. Check that every pin in `config.h` matches your wiring.
 4. Open `archangel.ino`, pick your board and upload.
+
+The latest version compiles, but its last changes haven't been tried on the real board. Test it without the propeller first.
 
 For the dashboard: `pip install pyserial`, then `python ground_station/bench_ui.py`.
 
